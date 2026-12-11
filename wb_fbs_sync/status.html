@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock synchronization</title>
+<style>
+body { font: 1rem/1.5 system-ui, sans-serif; max-width: 48rem; margin: 3rem auto; padding: 0 1rem; }
+aside { border-inline-start: .25rem solid #944400; padding: .75rem 1rem; background: #fff5e6; }
+aside p { margin: .25rem 0 0; }
+dt { font-weight: 600; } dd { margin: 0 0 .8rem; } li, code { overflow-wrap: anywhere; }
+@media (max-width: 40rem) { body { margin-block: 1rem; } }
+</style></head>
+<body><main><h1>Stock synchronization</h1>
+${pending}<h2>${title}</h2>${action}${limit}${summary}${fallback}</main></body></html>
+<!-- fragment: field -->
+<dt>${label}</dt><dd>${value}</dd>
+<!-- fragment: fields -->
+<dl>${rows}</dl>
+<!-- fragment: paragraph -->
+<p>${message}</p>
+<!-- fragment: issue -->
+<li>${description}</li>
+<!-- fragment: issues -->
+<h2>Issues (${count})</h2><ul>${items}</ul>
+<!-- fragment: no_issues -->
+<p>No issues recorded.</p>
+<!-- fragment: fallback -->
+<h3>Fallback</h3>${warehouse}${fields}
+<!-- fragment: fallback_proposal -->
+<p>This preview leaves WB stock unchanged. On a future fallback pass, the approved scope is eligible for quantity ${amount}, including known zeroes.</p><p>Check the warehouse shown above and the configured CSV path before confirming. Run <code>${command}</code> with the same connection and file options.</p>
+<!-- fragment: fallback_incomplete -->
+<p>Publish a corrected CSV with an explicit quantity for each listed size.</p>
+<!-- fragment: legacy_intent -->
+<p>The stored intent uses an older format. Run <code>once</code> with the same scope to assign its ID and keep writes paused.</p>
+<!-- fragment: recovery_command -->
+<p>Use recovery only after WB has confirmed a final remote outcome. Run <code>${invocation}</code> with the original SQLite file, API origin, and warehouse. Choose <code>not-applied</code> or <code>terminal-may-have-applied</code>. See <code>python -m wb_fbs_sync --help</code> for the remaining CLI options.</p>
+<!-- fragment: pending -->
+<aside aria-label="Write awaiting confirmation">
+<strong>Positions awaiting confirmation: ${count}</strong>
+${identity}
+<p>Refresh after the current pass. If the warning remains, confirm that the remote request has ended.
+A matching stock read alone is insufficient.</p>${command}
+</aside>
+<!-- fragment: batch -->
+<h3>Batch ${ordinal} of ${total}</h3>${fields}${history}
